@@ -85,7 +85,7 @@ Wyrd asks the host to resolve a choice's `check` before that choice's effects ru
 
 ## Registered functions
 
-[`register_function`](api/Wyrd.md#register_function) adds a pure host callable that content can call. The argument types and the return type are `.wyrd` type names: `bool`, `int`, `float`, `symbol`, `entity`, `duration`, `distance`, `set`, and `fact_key`. It returns false when the callable is missing, the name is already used, or the types do not match a signature already stored for that name.
+[`register_function`](api/Wyrd.md#register_function) adds a pure host callable. The argument types and the return type are `.wyrd` type names: `bool`, `int`, `float`, `symbol`, `entity`, `duration`, `distance`, `set`, and `fact_key`. It returns false when the callable is missing or the name is already used. `exists`, `attr`, `role`, `quest`, `stage`, and `seen` are reserved and have no reader.
 
 ```gdscript
 Wyrd.register_function(&"coins_of", coins_of, ["entity"], &"int")

@@ -75,7 +75,16 @@
         "text": "attr",
         "type": "symbol"
       },
-      "diagnostics": [],
+      "diagnostics": [
+        {
+          "code": "W_BUILTIN_NO_READER",
+          "col": 11,
+          "line": 7,
+          "message": "\"attr\" has no reader in Wyrd 1.0.x, so this call always returns false",
+          "path": "res://tests/golden/conditions/c_builtins.wyrd",
+          "severity": "warning"
+        }
+      ],
       "expr": "attr(dock_clerk, mood)",
       "kind": "value",
       "line": 7
@@ -844,7 +853,16 @@
         "text": "exists",
         "type": "bool"
       },
-      "diagnostics": [],
+      "diagnostics": [
+        {
+          "code": "W_BUILTIN_NO_READER",
+          "col": 10,
+          "line": 17,
+          "message": "\"exists\" has no reader in Wyrd 1.0.x, so this call always returns false",
+          "path": "res://tests/golden/conditions/c_builtins.wyrd",
+          "severity": "warning"
+        }
+      ],
       "expr": "exists(dock_clerk)",
       "kind": "when",
       "line": 17
@@ -1495,7 +1513,16 @@
         "text": "quest",
         "type": "symbol"
       },
-      "diagnostics": [],
+      "diagnostics": [
+        {
+          "code": "W_BUILTIN_NO_READER",
+          "col": 11,
+          "line": 25,
+          "message": "\"quest\" has no reader in Wyrd 1.0.x, so this call always returns false",
+          "path": "res://tests/golden/conditions/c_builtins.wyrd",
+          "severity": "warning"
+        }
+      ],
       "expr": "quest(ferry_toll)",
       "kind": "value",
       "line": 25
@@ -1735,7 +1762,16 @@
         "text": "role",
         "type": "symbol"
       },
-      "diagnostics": [],
+      "diagnostics": [
+        {
+          "code": "W_BUILTIN_NO_READER",
+          "col": 11,
+          "line": 28,
+          "message": "\"role\" has no reader in Wyrd 1.0.x, so this call always returns false",
+          "path": "res://tests/golden/conditions/c_builtins.wyrd",
+          "severity": "warning"
+        }
+      ],
       "expr": "role(dock_clerk)",
       "kind": "value",
       "line": 28
@@ -1795,7 +1831,16 @@
         "text": "seen",
         "type": "bool"
       },
-      "diagnostics": [],
+      "diagnostics": [
+        {
+          "code": "W_BUILTIN_NO_READER",
+          "col": 10,
+          "line": 29,
+          "message": "\"seen\" has no reader in Wyrd 1.0.x, so this call always returns false",
+          "path": "res://tests/golden/conditions/c_builtins.wyrd",
+          "severity": "warning"
+        }
+      ],
       "expr": "seen(harbor_news)",
       "kind": "when",
       "line": 29
@@ -1915,7 +1960,16 @@
         "text": "stage",
         "type": "symbol"
       },
-      "diagnostics": [],
+      "diagnostics": [
+        {
+          "code": "W_BUILTIN_NO_READER",
+          "col": 11,
+          "line": 31,
+          "message": "\"stage\" has no reader in Wyrd 1.0.x, so this call always returns false",
+          "path": "res://tests/golden/conditions/c_builtins.wyrd",
+          "severity": "warning"
+        }
+      ],
       "expr": "stage(ferry_toll)",
       "kind": "value",
       "line": 31

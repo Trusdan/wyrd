@@ -903,6 +903,14 @@ const W_STALE_BELIEF = &"W_STALE_BELIEF"
 const W_CLAIM = &"W_CLAIM"
 ```
 
+### `W_BUILTIN_NO_READER`
+
+**Experimental**
+
+```gdscript
+const W_BUILTIN_NO_READER = &"W_BUILTIN_NO_READER"
+```
+
 ### `E_FACT_LEAK`
 
 **Experimental**

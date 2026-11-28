@@ -108,3 +108,13 @@ const T_SET = &"set"
 ```gdscript
 const T_FACT_KEY = &"fact_key"
 ```
+
+### `NO_READER`
+
+**Experimental**
+
+```gdscript
+const NO_READER = PackedStringArray("exists", "attr", "role", "quest", "stage", "seen")
+```
+
+Built-in names that compile and have no reader.

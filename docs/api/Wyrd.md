@@ -221,7 +221,7 @@ Registers a host adapter whose script extends the given base.
 func register_function(name: StringName, fn: Callable, arg_types: Array, return_type: StringName) -> bool
 ```
 
-Registers a content callable. Returns false when the callable is missing or the name is already used.
+Registers a host callable. Returns false when the callable is missing or the name is already used. `exists`, `attr`, `role`, `quest`, `stage`, and `seen` are reserved and have no reader.
 
 ### `register_disposition_formula`
 

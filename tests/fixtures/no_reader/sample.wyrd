@@ -1,0 +1,9 @@
+language 1
+quest gate "Gate"
+  stage hold
+    waits_until exists(keeper)
+storylet note.one
+  scope: topic note
+  speaker: any
+  when: seen(note)
+  - The mark is {role(keeper)}. #line:n1

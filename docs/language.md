@@ -259,7 +259,7 @@ Specificity is the number of top-level `and` clauses. An `or` group or a `not` g
 
 ### Built-ins
 
-One row per compiler signature. The condition context registers a reader for every name except `exists`, `attr`, `role`, `quest`, `stage`, and `seen`. Those six compile. The evaluator returns false for them until a host registers the name. `attr(` is also what a field other than `name` compiles to.
+One row per compiler signature. The condition context registers a reader for every name except `exists`, `attr`, `role`, `quest`, `stage`, and `seen`. Those six names are reserved and have no reader. They compile with `W_BUILTIN_NO_READER`, and the evaluator returns false. `attr(` is also what a field other than `name` compiles to.
 
 | Name | Signature | What it reads |
 |---|---|---|
@@ -271,10 +271,10 @@ One row per compiler signature. The condition context registers a reader for eve
 | `can_reach(` | `can_reach(a:entity, place:entity)->bool` | Spatial adapter. A missing adapter is false. |
 | `alive(` | `alive(id:entity)->bool` | World adapter `is_alive`. A missing adapter is false. |
 | `active_count(` | `active_count(template:symbol)->int` | Active generated instances of that template. An unknown id is 0. A quest id is allowed. An id that names neither a template nor a quest is `E_TEMPLATE_UNKNOWN`. |
-| `exists(` | `exists(id:entity)->bool` | No reader is registered. The evaluator returns false. |
+| `exists(` | `exists(id:entity)->bool` | Reserved. No reader. Compiling warns `W_BUILTIN_NO_READER` and the evaluator returns false. |
 | `kind(` | `kind(id:entity)->symbol` | World adapter kind. A missing adapter is empty. |
 | `has_tag(` | `has_tag(id:entity, tag:symbol)->bool` | World adapter tags. A missing adapter is false. |
-| `attr(` | `attr(id:entity, key:symbol)->symbol` | No reader is registered. The evaluator returns false. A field other than `name` compiles to this call. |
+| `attr(` | `attr(id:entity, key:symbol)->symbol` | Reserved. No reader. Compiling warns `W_BUILTIN_NO_READER` and the evaluator returns false. A field other than `name` compiles to this call. |
 | `display_name(` | `display_name(id:entity)->symbol` | World adapter display name. Empty becomes null. `holder(slot).name` compiles to this call. |
 | `rel(` | `rel(a:entity, b:entity, kind:symbol)->bool` | Whether the social graph has that relationship kind. |
 | `path_exists(` | `path_exists(a:entity, b:entity, kinds:set, max_hops:int)->bool` | Whether a path of those relationship kinds exists within the hop limit. |
@@ -285,7 +285,7 @@ One row per compiler signature. The condition context registers a reader for eve
 | `deed_score(` | `deed_score(actor:entity, verb:symbol?, against:entity?, place:entity?, within:duration?, tags:set?)->float` | Deed-log score for the actor and the optional filters. |
 | `deed_count(` | `deed_count(actor:entity, verb:symbol?, against:entity?, place:entity?, within:duration?, tags:set?)->int` | Deed-log count for the actor and the optional filters. |
 | `perceived(` | `perceived(agent:entity, verb:symbol)->symbol` | Latest witness mode `saw`, `heard`, or `inferred` for that agent and verb, or null. |
-| `role(` | `role(id:entity)->symbol` | No reader is registered. The evaluator returns false. |
+| `role(` | `role(id:entity)->symbol` | Reserved. No reader. Compiling warns `W_BUILTIN_NO_READER` and the evaluator returns false. |
 | `holder(` | `holder(slot_or_role:symbol)->entity` | The role holder, or the instance cast when a generated scope is open. Empty is null. |
 | `has_read(` | `has_read(reader:entity, doc:symbol)->bool` | The document read flag for that reader and document. Not a stored fact. |
 | `filled(` | `filled(slot_or_role:symbol)->bool` | True when `holder(` is present. |
@@ -298,9 +298,9 @@ One row per compiler signature. The condition context registers a reader for eve
 | `belief(` | `belief(agent:entity, key:fact_key)->symbol` | The resolved belief value. The declared return is the fallback for a dynamic key. The checker uses the fact's type. |
 | `conflicted(` | `conflicted(agent:entity, key:fact_key)->bool` | True when two of the agent's groups hold different present values for the key. |
 | `held(` | `held(group:entity, key:fact_key)->bool` | Whether that group's `held:` bag has a truthy value for the key. |
-| `quest(` | `quest(id:symbol)->symbol` | No reader is registered. The evaluator returns false. Content cannot name a template here. |
-| `stage(` | `stage(id:symbol)->symbol` | No reader is registered. The evaluator returns false. Content cannot name a template here. |
-| `seen(` | `seen(storylet:symbol)->bool` | No reader is registered. The evaluator returns false. A storylet's selection count is stored on the storylet row and is not this call. |
+| `quest(` | `quest(id:symbol)->symbol` | Reserved. No reader. Compiling warns `W_BUILTIN_NO_READER` and the evaluator returns false. Content cannot name a template here. |
+| `stage(` | `stage(id:symbol)->symbol` | Reserved. No reader. Compiling warns `W_BUILTIN_NO_READER` and the evaluator returns false. Content cannot name a template here. |
+| `seen(` | `seen(storylet:symbol)->bool` | Reserved. No reader. Compiling warns `W_BUILTIN_NO_READER` and the evaluator returns false. A storylet's selection count is stored on the storylet row and is not this call. |
 | `chance(` | `chance(p:float)->bool` | A roll on the `chance` stream. It does not read a fact. The condition records `uses_chance`. |
 
 ## Statements
@@ -739,6 +739,7 @@ Codes use the `path:line:col: error[CODE]: message` format, and the same shape f
 | `E_INTERP_UNBALANCED` | `{if}` / `{else}` / `{end}` do not match |
 | `E_UNKNOWN_FACT` | Lookup found no concrete key and no `{id}` pattern, or `claim` or `fact` names a key the schema does not have |
 | `E_UNKNOWN_FUNCTION` | The name is not a registered signature |
+| `W_BUILTIN_NO_READER` | A call to `exists`, `attr`, `role`, `quest`, `stage`, or `seen`. The name is reserved and has no reader, so the call returns false |
 | `E_ARG_TYPE` | An argument is missing, extra, or the wrong type, or a deed argument is missing or has the wrong type |
 | `E_ARG_NAME` | A named argument is unknown or duplicated, a deed argument is unknown, positional, or duplicated, or a command argument name is duplicated |
 | `E_OP_TYPE` | An operator does not accept the operand types |
