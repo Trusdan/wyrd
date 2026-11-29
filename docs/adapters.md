@@ -85,7 +85,13 @@ Wyrd asks the host to resolve a choice's `check` before that choice's effects ru
 
 ## Registered functions
 
-[`register_function`](api/Wyrd.md#register_function) adds a pure host callable. The argument types and the return type are `.wyrd` type names: `bool`, `int`, `float`, `symbol`, `entity`, `duration`, `distance`, `set`, and `fact_key`. It returns false when the callable is missing or the name is already used. `exists`, `attr`, `role`, `quest`, `stage`, and `seen` are reserved and have no reader.
+[`register_function`](api/Wyrd.md#register_function) adds a pure host callable that the next `load_content` can compile. The argument types and the return type are `.wyrd` type names: `bool`, `int`, `float`, `symbol`, `entity`, `duration`, `distance`, `set`, and `fact_key`. A call is checked for argument count and type the same way a built-in is. Arguments are positional. A named argument uses `arg0`, `arg1`, and so on, in the order passed to `register_function`.
+
+It returns false when the callable is missing, the name is already registered, or the name is a built-in. A built-in cannot be replaced, including the reserved names `exists`, `attr`, `role`, `quest`, `stage`, and `seen`. Those six still compile with `W_BUILTIN_NO_READER` and return false. A registration whose types match the built-in reports that the name is already registered. A registration whose types differ reports that it does not match its signature.
+
+Register the function before `load_content`. That call compiles against the functions registered at that moment. A function registered afterward is not applied to content already loaded. Call `load_content` again to compile against the functions registered so far. A load that failed on `E_UNKNOWN_FUNCTION` stays failed until that next call. `WyrdRoles.define` and the eligibility recompile inside `load_state` use the same set, so register again before `load_state` on a fresh runtime.
+
+`wyrd check` and `wyrd check --strict` do not see host functions. They still know only the built-in signatures, so a call to a host function is `E_UNKNOWN_FUNCTION` there. Content that does not call a host function checks as before.
 
 ```gdscript
 Wyrd.register_function(&"coins_of", coins_of, ["entity"], &"int")

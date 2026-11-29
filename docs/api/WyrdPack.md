@@ -7,7 +7,7 @@ Inherits: `RefCounted`
 
 Compiles a pack: parse every file, merge facts, compile statements, link.
 
-Statement lookup uses the merged schema, so a quest can read facts declared in another file of the same pack. `wyrd_commands.json` is optional.
+Statement lookup uses the merged schema, so a quest can read facts declared in another file of the same pack. `wyrd_commands.json` is optional. `signatures` on [`compile`](#compile) supplies host functions. Null, the default, uses built-in signatures only, which is what `wyrd check` does.
 
 ## Methods
 
@@ -16,7 +16,7 @@ Statement lookup uses the merged schema, so a quest can read facts declared in a
 **Experimental**
 
 ```gdscript
-static func compile(files: PackedStringArray, pack_id: String, language_version: int, commands: WyrdCommandSchema, diagnostics: WyrdDiagnostics, note_path: String = "", skip_commands_note: bool = false, secrecy_tiers: PackedStringArray = PackedStringArray(), pressure_tiers: PackedStringArray = PackedStringArray()) -> WyrdLinkedPack
+static func compile(files: PackedStringArray, pack_id: String, language_version: int, commands: WyrdCommandSchema, diagnostics: WyrdDiagnostics, note_path: String = "", skip_commands_note: bool = false, secrecy_tiers: PackedStringArray = PackedStringArray(), pressure_tiers: PackedStringArray = PackedStringArray(), signatures: WyrdSignatures = null) -> WyrdLinkedPack
 ```
 
 ### `read_commands`
