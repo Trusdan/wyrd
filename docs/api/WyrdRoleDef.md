@@ -156,7 +156,7 @@ func to_runtime_spec() -> Dictionary
 **Experimental**
 
 ```gdscript
-static func compile_eligibility(text: String, schema: WyrdFactSchema, diagnostics: WyrdDiagnostics, source_path: String, line: int, col: int) -> WyrdCompiledCondition
+static func compile_eligibility(text: String, schema: WyrdFactSchema, diagnostics: WyrdDiagnostics, source_path: String, line: int, col: int, signatures: WyrdSignatures = null) -> WyrdCompiledCondition
 ```
 
 ### `parse_succession`

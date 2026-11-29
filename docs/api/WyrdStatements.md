@@ -7,7 +7,7 @@ Inherits: `RefCounted`
 
 Walks a block tree and emits quest, scene, storylet, document, and effect records.
 
-Conditions reuse [WyrdCondition]. Prose reuses [WyrdInterp]. The statement grammar is draft, not frozen. See `docs/statements-draft.md`.
+Conditions reuse [WyrdCondition]. Prose reuses [WyrdInterp]. The statement grammar is draft, not frozen. See `docs/statements-draft.md`. `signatures` on [`compile`](#compile) is the table for calls. Null keeps the built-ins.
 
 ## Properties
 
@@ -28,5 +28,5 @@ Id sites for tag-lines. Not saved and not part of the pack hash.
 **Experimental**
 
 ```gdscript
-func compile(source: WyrdSource, tree: WyrdNode, diagnostics: WyrdDiagnostics, events: Dictionary = {}) -> WyrdFileDef
+func compile(source: WyrdSource, tree: WyrdNode, diagnostics: WyrdDiagnostics, events: Dictionary = {}, signatures: WyrdSignatures = null) -> WyrdFileDef
 ```

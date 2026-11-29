@@ -221,7 +221,7 @@ Registers a host adapter whose script extends the given base.
 func register_function(name: StringName, fn: Callable, arg_types: Array, return_type: StringName) -> bool
 ```
 
-Registers a host callable. Returns false when the callable is missing or the name is already used. `exists`, `attr`, `role`, `quest`, `stage`, and `seen` are reserved and have no reader.
+Registers a host callable for the next [`load_content`](#load_content). Returns false when the callable is missing, the name is already registered, or the name is a built-in. A built-in cannot be replaced. That includes the reserved names `exists`, `attr`, `role`, `quest`, `stage`, and `seen`, which still have no reader. A matching signature reports that the name is already registered. A different signature reports that it does not match. `arg_types` and `return_type` are `.wyrd` type names. Each call is checked for count and type the same way a built-in is. Named arguments use `arg0`, `arg1`, and so on. Register before [`load_content`](#load_content). Content already loaded is not recompiled. The next [`load_content`](#load_content) sees every function registered so far. [`WyrdRoles.define`](WyrdRoles.md#define) and a [`load_state`](#load_state) eligibility recompile use the same set. `wyrd check`, including `--strict`, does not see host functions. A call to one is still `E_UNKNOWN_FUNCTION`.
 
 ### `register_disposition_formula`
 
